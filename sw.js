@@ -1,15 +1,18 @@
-const CACHE = 'comunicateam-v1';
+const CACHE = 'comunicateam-v2';
+const BASE = '/comunicateam';
 const ASSETS = [
-  './',
-  './index.html',
-  './manifest.json',
-  'https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;800&family=Barlow:wght@300;400;500;600&display=swap',
-  'https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css'
+  BASE + '/',
+  BASE + '/index.html',
+  BASE + '/manifest.json',
+  BASE + '/icons/icon-192.png',
+  BASE + '/icons/icon-512.png',
 ];
 
 self.addEventListener('install', e => {
   e.waitUntil(
-    caches.open(CACHE).then(c => c.addAll(ASSETS)).catch(() => {})
+    caches.open(CACHE)
+      .then(c => c.addAll(ASSETS))
+      .catch(err => console.warn('Cache install error:', err))
   );
   self.skipWaiting();
 });
@@ -24,6 +27,7 @@ self.addEventListener('activate', e => {
 });
 
 self.addEventListener('fetch', e => {
+  if (!e.request.url.startsWith(self.location.origin)) return;
   e.respondWith(
     caches.match(e.request).then(cached => {
       if (cached) return cached;
@@ -32,26 +36,27 @@ self.addEventListener('fetch', e => {
         const clone = res.clone();
         caches.open(CACHE).then(c => c.put(e.request, clone));
         return res;
-      }).catch(() => caches.match('./index.html'));
+      }).catch(() => {
+        if (e.request.mode === 'navigate') return caches.match(BASE + '/index.html');
+      });
     })
   );
 });
 
-// Push notifications
 self.addEventListener('push', e => {
-  const data = e.data ? e.data.json() : { title: 'ComunicaTeam', body: 'Nuevo comunicado publicado' };
+  const data = e.data ? e.data.json() : {};
   e.waitUntil(
     self.registration.showNotification(data.title || 'ComunicaTeam', {
       body: data.body || 'Tienes un nuevo mensaje',
-      icon: './icons/icon-192.png',
-      badge: './icons/icon-192.png',
+      icon: BASE + '/icons/icon-192.png',
+      badge: BASE + '/icons/icon-192.png',
       vibrate: [200, 100, 200],
-      data: { url: './' }
+      data: { url: BASE + '/index.html' }
     })
   );
 });
 
 self.addEventListener('notificationclick', e => {
   e.notification.close();
-  e.waitUntil(clients.openWindow(e.notification.data?.url || './'));
+  e.waitUntil(clients.openWindow(e.notification.data?.url || BASE + '/'));
 });

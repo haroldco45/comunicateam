@@ -1,0 +1,1131 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no" />
+  <title>ComunicaTeam – Distrileco</title>
+
+  <!-- PWA Meta -->
+  <meta name="theme-color" content="#0a1628" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="ComunicaTeam" />
+  <link rel="apple-touch-icon" href="icons/icon-192.png" />
+  <link rel="manifest" href="manifest.json" />
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="ComunicaTeam – Distrileco" />
+  <meta property="og:description" content="Comunicación interna inteligente para tu equipo" />
+  <meta property="og:image" content="icons/icon-512.png" />
+  <meta property="og:url" content="https://distrileco.com/comunicateam" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;800&family=Barlow:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg: #07111f;
+      --bg2: #0d1f35;
+      --bg3: #112540;
+      --card: #0f2035;
+      --card2: #152840;
+      --accent: #f5a623;
+      --accent2: #e8920f;
+      --blue: #1e90ff;
+      --blue2: #0a6ecc;
+      --green: #22c55e;
+      --red: #ef4444;
+      --purple: #a855f7;
+      --text: #e8f0fe;
+      --text2: #8fa8c8;
+      --text3: #5a7a9a;
+      --border: rgba(255,255,255,0.07);
+      --radius: 14px;
+      --shadow: 0 8px 32px rgba(0,0,0,0.4);
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+    body {
+      font-family: 'Barlow', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* ─── SPLASH ─── */
+    #splash {
+      position: fixed; inset: 0; z-index: 9999;
+      background: var(--bg);
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center; gap: 20px;
+      transition: opacity 0.5s;
+    }
+    #splash.hide { opacity: 0; pointer-events: none; }
+
+    .splash-logo {
+      width: 90px; height: 90px;
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      border-radius: 22px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 40px;
+      box-shadow: 0 0 60px rgba(245,166,35,0.4);
+      animation: pulse-logo 1.5s ease-in-out infinite;
+    }
+    @keyframes pulse-logo {
+      0%,100% { box-shadow: 0 0 40px rgba(245,166,35,0.3); }
+      50% { box-shadow: 0 0 80px rgba(245,166,35,0.6); }
+    }
+
+    .splash-title {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 36px; font-weight: 800;
+      letter-spacing: 2px;
+      background: linear-gradient(135deg, #fff, var(--accent));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .splash-sub { color: var(--text2); font-size: 14px; letter-spacing: 1px; }
+    .splash-bar {
+      width: 160px; height: 3px;
+      background: var(--bg3); border-radius: 3px; overflow: hidden; margin-top: 8px;
+    }
+    .splash-bar-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--accent), var(--blue));
+      animation: fill-bar 1.8s ease-in-out forwards;
+    }
+    @keyframes fill-bar { from { width:0 } to { width:100% } }
+    .splash-credit {
+      position: absolute; bottom: 24px;
+      font-size: 11px; color: var(--text3); letter-spacing: 0.5px;
+    }
+
+    /* ─── LOGIN ─── */
+    #login-screen {
+      display: none;
+      min-height: 100vh;
+      align-items: center; justify-content: center;
+      padding: 24px;
+      background: radial-gradient(ellipse at 20% 50%, rgba(30,144,255,0.08) 0%, transparent 60%),
+                  radial-gradient(ellipse at 80% 20%, rgba(245,166,35,0.06) 0%, transparent 50%),
+                  var(--bg);
+    }
+
+    .login-box {
+      width: 100%; max-width: 380px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 40px 32px;
+      box-shadow: var(--shadow);
+    }
+
+    .login-logo-row {
+      display: flex; align-items: center; gap: 14px; margin-bottom: 32px;
+    }
+    .login-icon {
+      width: 52px; height: 52px;
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      border-radius: 14px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 24px;
+    }
+    .login-brand { font-family: 'Barlow Condensed', sans-serif; }
+    .login-brand-main { font-size: 24px; font-weight: 800; letter-spacing: 1px; color: var(--text); }
+    .login-brand-sub { font-size: 12px; color: var(--text2); letter-spacing: 1px; }
+
+    .login-title { font-size: 18px; font-weight: 600; margin-bottom: 6px; }
+    .login-hint { font-size: 13px; color: var(--text2); margin-bottom: 28px; }
+
+    .role-tabs {
+      display: flex; gap: 8px; margin-bottom: 24px;
+    }
+    .role-tab {
+      flex: 1; padding: 10px; border-radius: 10px;
+      border: 1px solid var(--border);
+      background: transparent; color: var(--text2);
+      font-family: 'Barlow', sans-serif; font-size: 13px; font-weight: 500;
+      cursor: pointer; transition: all 0.2s;
+    }
+    .role-tab.active {
+      background: var(--accent); border-color: var(--accent);
+      color: #000; font-weight: 700;
+    }
+
+    .field { margin-bottom: 16px; }
+    .field label { display: block; font-size: 12px; color: var(--text2); margin-bottom: 6px; font-weight: 500; letter-spacing: 0.5px; }
+    .field input {
+      width: 100%; padding: 12px 14px;
+      background: var(--bg3); border: 1px solid var(--border);
+      border-radius: 10px; color: var(--text);
+      font-family: 'Barlow', sans-serif; font-size: 14px;
+      outline: none; transition: border-color 0.2s;
+    }
+    .field input:focus { border-color: var(--accent); }
+
+    .btn-login {
+      width: 100%; padding: 13px;
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      border: none; border-radius: 10px;
+      color: #000; font-family: 'Barlow Condensed', sans-serif;
+      font-size: 16px; font-weight: 700; letter-spacing: 1px;
+      cursor: pointer; margin-top: 8px;
+      transition: opacity 0.2s, transform 0.1s;
+    }
+    .btn-login:active { transform: scale(0.98); opacity: 0.9; }
+
+    .login-error {
+      margin-top: 12px; padding: 10px 14px;
+      background: rgba(239,68,68,0.1); border: 1px solid rgba(239,68,68,0.3);
+      border-radius: 8px; font-size: 13px; color: var(--red);
+      display: none;
+    }
+
+    /* ─── MAIN APP ─── */
+    #app { display: none; min-height: 100vh; flex-direction: column; }
+
+    /* TOP BAR */
+    .topbar {
+      position: sticky; top: 0; z-index: 100;
+      background: rgba(7,17,31,0.92);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
+      padding: 0 16px;
+      height: 58px;
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .topbar-left { display: flex; align-items: center; gap: 10px; }
+    .topbar-icon {
+      width: 34px; height: 34px;
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      border-radius: 9px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 16px;
+    }
+    .topbar-brand {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 20px; font-weight: 800; letter-spacing: 1px;
+    }
+    .topbar-right { display: flex; align-items: center; gap: 10px; }
+    .topbar-role {
+      font-size: 11px; color: var(--accent); font-weight: 600;
+      letter-spacing: 1px; background: rgba(245,166,35,0.1);
+      padding: 3px 8px; border-radius: 20px;
+    }
+    .btn-logout {
+      width: 32px; height: 32px;
+      background: var(--bg3); border: 1px solid var(--border);
+      border-radius: 8px; color: var(--text2);
+      cursor: pointer; display: flex; align-items: center; justify-content: center;
+      font-size: 14px; transition: all 0.2s;
+    }
+    .btn-logout:hover { color: var(--red); border-color: var(--red); }
+
+    /* CONTENT */
+    .app-content { flex: 1; padding: 16px; padding-bottom: 80px; }
+
+    /* BOTTOM NAV */
+    .bottom-nav {
+      position: fixed; bottom: 0; left: 0; right: 0; z-index: 100;
+      background: rgba(7,17,31,0.95);
+      backdrop-filter: blur(16px);
+      border-top: 1px solid var(--border);
+      display: flex;
+      padding-bottom: env(safe-area-inset-bottom);
+    }
+    .nav-item {
+      flex: 1; display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      padding: 10px 4px; gap: 4px;
+      cursor: pointer; transition: all 0.2s;
+      border: none; background: transparent; color: var(--text3);
+      font-family: 'Barlow', sans-serif;
+    }
+    .nav-item i { font-size: 18px; transition: transform 0.2s; }
+    .nav-item span { font-size: 10px; font-weight: 500; letter-spacing: 0.3px; }
+    .nav-item.active { color: var(--accent); }
+    .nav-item.active i { transform: translateY(-2px); }
+    .nav-badge {
+      position: relative;
+    }
+    .badge {
+      position: absolute; top: -6px; right: -8px;
+      background: var(--red); color: #fff;
+      font-size: 9px; font-weight: 700;
+      width: 16px; height: 16px; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+    }
+
+    /* ─── SECTIONS ─── */
+    .section { display: none; }
+    .section.active { display: block; }
+
+    .section-header {
+      margin-bottom: 20px;
+    }
+    .section-title {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 26px; font-weight: 800; letter-spacing: 0.5px;
+    }
+    .section-sub { font-size: 13px; color: var(--text2); margin-top: 2px; }
+
+    /* CARDS */
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      margin-bottom: 12px;
+    }
+    .card-accent {
+      border-left: 3px solid var(--accent);
+    }
+
+    /* STATS ROW */
+    .stats-row {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px;
+      margin-bottom: 16px;
+    }
+    .stat-card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 12px; padding: 14px 10px; text-align: center;
+    }
+    .stat-num {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 28px; font-weight: 800;
+    }
+    .stat-label { font-size: 11px; color: var(--text2); margin-top: 2px; }
+
+    /* COMUNICADO CARD */
+    .comunicado-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      margin-bottom: 14px;
+      transition: transform 0.15s;
+    }
+    .comunicado-card:active { transform: scale(0.99); }
+
+    .com-header {
+      padding: 14px 16px 10px;
+      display: flex; align-items: flex-start; justify-content: space-between;
+      gap: 10px;
+    }
+    .com-type-badge {
+      display: inline-flex; align-items: center; gap: 5px;
+      padding: 3px 10px; border-radius: 20px;
+      font-size: 10px; font-weight: 700; letter-spacing: 0.8px;
+      margin-bottom: 8px;
+    }
+    .com-title {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 19px; font-weight: 700; line-height: 1.2;
+    }
+    .com-body {
+      padding: 0 16px 14px;
+      font-size: 14px; color: var(--text2); line-height: 1.6;
+    }
+    .com-footer {
+      padding: 10px 16px;
+      border-top: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .com-meta { font-size: 11px; color: var(--text3); }
+    .com-actions { display: flex; gap: 8px; }
+    .btn-icon {
+      width: 30px; height: 30px;
+      background: var(--bg3); border: 1px solid var(--border);
+      border-radius: 8px; color: var(--text2);
+      display: flex; align-items: center; justify-content: center;
+      cursor: pointer; font-size: 12px; transition: all 0.2s;
+    }
+    .btn-icon:hover { color: var(--accent); border-color: var(--accent); }
+
+    .com-unread { border-left: 3px solid var(--blue); }
+    .com-unread .com-title { color: #fff; }
+
+    /* BADGE TIPOS */
+    .badge-urgente { background: rgba(239,68,68,0.15); color: var(--red); }
+    .badge-info { background: rgba(30,144,255,0.15); color: var(--blue); }
+    .badge-logro { background: rgba(34,197,94,0.15); color: var(--green); }
+    .badge-evento { background: rgba(168,85,247,0.15); color: var(--purple); }
+    .badge-general { background: rgba(245,166,35,0.15); color: var(--accent); }
+
+    /* ─── ADMIN FORM ─── */
+    .form-section { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 20px; margin-bottom: 16px; }
+    .form-title { font-family: 'Barlow Condensed', sans-serif; font-size: 18px; font-weight: 700; margin-bottom: 16px; display: flex; align-items: center; gap: 8px; }
+    .form-row { margin-bottom: 14px; }
+    .form-row label { display: block; font-size: 12px; color: var(--text2); margin-bottom: 6px; font-weight: 500; letter-spacing: 0.5px; }
+    .form-row input, .form-row textarea, .form-row select {
+      width: 100%; padding: 11px 13px;
+      background: var(--bg3); border: 1px solid var(--border);
+      border-radius: 10px; color: var(--text);
+      font-family: 'Barlow', sans-serif; font-size: 14px; outline: none;
+      transition: border-color 0.2s;
+    }
+    .form-row input:focus, .form-row textarea:focus, .form-row select:focus { border-color: var(--accent); }
+    .form-row textarea { resize: vertical; min-height: 100px; }
+    .form-row select option { background: var(--bg2); }
+
+    .tipo-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    .tipo-btn {
+      padding: 10px 6px; border-radius: 10px;
+      border: 1px solid var(--border); background: transparent;
+      color: var(--text2); cursor: pointer;
+      font-family: 'Barlow', sans-serif; font-size: 12px; font-weight: 500;
+      display: flex; flex-direction: column; align-items: center; gap: 4px;
+      transition: all 0.2s;
+    }
+    .tipo-btn i { font-size: 16px; }
+    .tipo-btn.selected { background: var(--accent); border-color: var(--accent); color: #000; font-weight: 700; }
+
+    .destinatarios-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+    .dest-btn {
+      padding: 10px; border-radius: 10px;
+      border: 1px solid var(--border); background: transparent;
+      color: var(--text2); cursor: pointer;
+      font-family: 'Barlow', sans-serif; font-size: 13px; font-weight: 500;
+      text-align: left; display: flex; align-items: center; gap: 8px;
+      transition: all 0.2s;
+    }
+    .dest-btn.selected { background: rgba(30,144,255,0.15); border-color: var(--blue); color: var(--blue); }
+
+    .btn-publish {
+      width: 100%; padding: 14px;
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      border: none; border-radius: 12px;
+      color: #000; font-family: 'Barlow Condensed', sans-serif;
+      font-size: 18px; font-weight: 800; letter-spacing: 1px;
+      cursor: pointer; transition: opacity 0.2s, transform 0.1s;
+      display: flex; align-items: center; justify-content: center; gap: 8px;
+    }
+    .btn-publish:active { transform: scale(0.98); }
+
+    /* ─── LISTA ADMIN ─── */
+    .admin-com-item {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 12px; padding: 14px 16px;
+      margin-bottom: 10px;
+      display: flex; align-items: center; gap: 12px;
+    }
+    .admin-com-icon {
+      width: 40px; height: 40px; border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 18px; flex-shrink: 0;
+    }
+    .admin-com-info { flex: 1; min-width: 0; }
+    .admin-com-title { font-weight: 600; font-size: 14px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .admin-com-meta { font-size: 11px; color: var(--text3); margin-top: 2px; }
+    .admin-com-actions { display: flex; gap: 6px; flex-shrink: 0; }
+    .btn-del { width: 30px; height: 30px; background: rgba(239,68,68,0.1); border: 1px solid rgba(239,68,68,0.2); border-radius: 8px; color: var(--red); display: flex; align-items: center; justify-content: center; cursor: pointer; font-size: 13px; }
+
+    /* ─── PERFIL ─── */
+    .perfil-avatar {
+      width: 80px; height: 80px;
+      background: linear-gradient(135deg, var(--accent), var(--blue));
+      border-radius: 20px; margin: 0 auto 12px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 36px; font-weight: 800; color: #fff;
+      font-family: 'Barlow Condensed', sans-serif;
+    }
+    .perfil-name { font-family: 'Barlow Condensed', sans-serif; font-size: 24px; font-weight: 800; text-align: center; }
+    .perfil-role { font-size: 13px; color: var(--text2); text-align: center; margin-top: 4px; }
+
+    .perfil-stat-row {
+      display: grid; grid-template-columns: repeat(3,1fr); gap: 10px; margin: 20px 0;
+    }
+    .perfil-stat {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 12px; padding: 14px; text-align: center;
+    }
+    .perfil-stat-num { font-family: 'Barlow Condensed', sans-serif; font-size: 26px; font-weight: 800; }
+    .perfil-stat-lbl { font-size: 11px; color: var(--text2); margin-top: 2px; }
+
+    .menu-item {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 12px; padding: 14px 16px;
+      margin-bottom: 8px; display: flex; align-items: center; gap: 12px;
+      cursor: pointer; transition: background 0.2s;
+    }
+    .menu-item:hover { background: var(--card2); }
+    .menu-item-icon { width: 36px; height: 36px; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 16px; }
+    .menu-item-text { flex: 1; }
+    .menu-item-title { font-size: 14px; font-weight: 500; }
+    .menu-item-sub { font-size: 12px; color: var(--text3); margin-top: 1px; }
+
+    /* TOAST */
+    #toast {
+      position: fixed; bottom: 90px; left: 50%; transform: translateX(-50%) translateY(20px);
+      background: var(--card2); border: 1px solid var(--border);
+      padding: 12px 20px; border-radius: 12px;
+      font-size: 14px; font-weight: 500;
+      opacity: 0; transition: all 0.3s; z-index: 9000;
+      white-space: nowrap; pointer-events: none;
+      box-shadow: var(--shadow);
+    }
+    #toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    /* MODAL */
+    .modal-overlay {
+      position: fixed; inset: 0; z-index: 500;
+      background: rgba(0,0,0,0.7); backdrop-filter: blur(4px);
+      display: flex; align-items: flex-end; justify-content: center;
+      opacity: 0; pointer-events: none; transition: opacity 0.3s;
+    }
+    .modal-overlay.open { opacity: 1; pointer-events: all; }
+    .modal-box {
+      background: var(--bg2); border-top: 1px solid var(--border);
+      border-radius: 20px 20px 0 0; padding: 24px;
+      width: 100%; max-width: 500px; max-height: 85vh; overflow-y: auto;
+      transform: translateY(40px); transition: transform 0.3s;
+    }
+    .modal-overlay.open .modal-box { transform: translateY(0); }
+    .modal-title { font-family: 'Barlow Condensed', sans-serif; font-size: 22px; font-weight: 800; margin-bottom: 16px; }
+    .modal-body { font-size: 15px; color: var(--text2); line-height: 1.7; }
+    .modal-close { float: right; background: var(--bg3); border: none; color: var(--text2); width: 32px; height: 32px; border-radius: 8px; cursor: pointer; font-size: 16px; display: flex; align-items: center; justify-content: center; }
+
+    /* INSTALL BANNER */
+    #install-banner {
+      display: none;
+      margin-bottom: 14px;
+      background: linear-gradient(135deg, rgba(245,166,35,0.1), rgba(30,144,255,0.1));
+      border: 1px solid rgba(245,166,35,0.3);
+      border-radius: 14px; padding: 14px 16px;
+      align-items: center; gap: 12px;
+    }
+    #install-banner.visible { display: flex; }
+    .install-icon { font-size: 24px; flex-shrink: 0; }
+    .install-text { flex: 1; }
+    .install-text strong { font-size: 14px; display: block; }
+    .install-text span { font-size: 12px; color: var(--text2); }
+    .btn-install { padding: 8px 16px; background: var(--accent); border: none; border-radius: 8px; color: #000; font-weight: 700; font-size: 13px; cursor: pointer; white-space: nowrap; }
+
+    /* DIVIDER */
+    .divider { font-size: 12px; color: var(--text3); letter-spacing: 1px; font-weight: 600; text-transform: uppercase; margin: 20px 0 12px; display: flex; align-items: center; gap: 10px; }
+    .divider::before, .divider::after { content: ''; flex: 1; height: 1px; background: var(--border); }
+
+    /* EMPTY STATE */
+    .empty-state { text-align: center; padding: 50px 20px; color: var(--text3); }
+    .empty-state i { font-size: 48px; margin-bottom: 12px; display: block; opacity: 0.4; }
+    .empty-state p { font-size: 15px; }
+
+    /* Scrollbar */
+    ::-webkit-scrollbar { width: 4px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: var(--bg3); border-radius: 2px; }
+
+    /* Responsive */
+    @media (max-width: 360px) {
+      .tipo-grid { grid-template-columns: repeat(2,1fr); }
+    }
+  </style>
+</head>
+<body>
+
+<!-- SPLASH -->
+<div id="splash">
+  <div class="splash-logo">📡</div>
+  <div class="splash-title">COMUNICA<span style="color:var(--accent)">TEAM</span></div>
+  <div class="splash-sub">COMUNICACIÓN INTERNA · DISTRILECO</div>
+  <div class="splash-bar"><div class="splash-bar-fill"></div></div>
+  <div class="splash-credit">Desarrollada por Vibras Positivas HM — Derechos de Autor Reservados</div>
+</div>
+
+<!-- LOGIN -->
+<div id="login-screen" style="display:flex;">
+  <div class="login-box">
+    <div class="login-logo-row">
+      <div class="login-icon">📡</div>
+      <div class="login-brand">
+        <div class="login-brand-main">COMUNICATEAM</div>
+        <div class="login-brand-sub">DISTRILECO CAUCASIA</div>
+      </div>
+    </div>
+    <div class="login-title">Bienvenido</div>
+    <div class="login-hint">Selecciona tu rol e ingresa tu PIN</div>
+
+    <div class="role-tabs">
+      <button class="role-tab" onclick="selectRole('empleado')" id="tab-emp">👤 Empleado</button>
+      <button class="role-tab active" onclick="selectRole('admin')" id="tab-adm">🔑 Admin</button>
+    </div>
+
+    <div class="field">
+      <label>USUARIO</label>
+      <input type="text" id="login-user" placeholder="Tu nombre o usuario" />
+    </div>
+    <div class="field">
+      <label>PIN</label>
+      <input type="password" id="login-pin" placeholder="••••" maxlength="6" inputmode="numeric"
+        onkeydown="if(event.key==='Enter') doLogin()" />
+    </div>
+    <button class="btn-login" onclick="doLogin()">INGRESAR →</button>
+    <div class="login-error" id="login-error">Usuario o PIN incorrecto</div>
+
+    <div style="margin-top:20px; font-size:11px; color:var(--text3); text-align:center;">
+      Admin: admin / 1234 &nbsp;|&nbsp; Empleado: cualquier nombre / 5678
+    </div>
+  </div>
+</div>
+
+<!-- APP -->
+<div id="app">
+  <div class="topbar">
+    <div class="topbar-left">
+      <div class="topbar-icon">📡</div>
+      <div class="topbar-brand">COMUNICATEAM</div>
+    </div>
+    <div class="topbar-right">
+      <span class="topbar-role" id="topbar-role">ADMIN</span>
+      <button class="btn-logout" onclick="logout()" title="Salir"><i class="fas fa-sign-out-alt"></i></button>
+    </div>
+  </div>
+
+  <div class="app-content">
+
+    <!-- INICIO -->
+    <div class="section active" id="sec-inicio">
+      <div id="install-banner">
+        <div class="install-icon">📲</div>
+        <div class="install-text">
+          <strong>Instalar app</strong>
+          <span>Acceso rápido desde tu pantalla</span>
+        </div>
+        <button class="btn-install" id="btn-install-now">Instalar</button>
+      </div>
+
+      <div class="section-header">
+        <div class="section-title" id="inicio-title">Hola, <span id="greeting-name"></span> 👋</div>
+        <div class="section-sub" id="inicio-fecha"></div>
+      </div>
+
+      <div class="stats-row" id="stats-row">
+        <div class="stat-card">
+          <div class="stat-num" id="stat-total" style="color:var(--accent)">0</div>
+          <div class="stat-label">Publicados</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num" id="stat-unread" style="color:var(--blue)">0</div>
+          <div class="stat-label">Sin leer</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num" id="stat-urgentes" style="color:var(--red)">0</div>
+          <div class="stat-label">Urgentes</div>
+        </div>
+      </div>
+
+      <div class="divider">Recientes</div>
+      <div id="comunicados-recientes"></div>
+    </div>
+
+    <!-- MENSAJES -->
+    <div class="section" id="sec-mensajes">
+      <div class="section-header">
+        <div class="section-title">Comunicados</div>
+        <div class="section-sub">Todos los mensajes de tu empresa</div>
+      </div>
+      <div id="filtros-tipo" style="display:flex;gap:8px;overflow-x:auto;padding-bottom:8px;margin-bottom:14px;scrollbar-width:none;">
+        <button class="tipo-btn selected" onclick="filtrarTipo('todos', this)" style="padding:8px 14px;flex-direction:row;gap:6px;border-radius:20px;white-space:nowrap;">Todos</button>
+        <button class="tipo-btn" onclick="filtrarTipo('urgente',this)" style="padding:8px 14px;flex-direction:row;gap:6px;border-radius:20px;white-space:nowrap;"><i class="fas fa-bolt" style="color:var(--red)"></i>Urgente</button>
+        <button class="tipo-btn" onclick="filtrarTipo('info',this)" style="padding:8px 14px;flex-direction:row;gap:6px;border-radius:20px;white-space:nowrap;"><i class="fas fa-info-circle" style="color:var(--blue)"></i>Info</button>
+        <button class="tipo-btn" onclick="filtrarTipo('logro',this)" style="padding:8px 14px;flex-direction:row;gap:6px;border-radius:20px;white-space:nowrap;"><i class="fas fa-trophy" style="color:var(--green)"></i>Logro</button>
+        <button class="tipo-btn" onclick="filtrarTipo('evento',this)" style="padding:8px 14px;flex-direction:row;gap:6px;border-radius:20px;white-space:nowrap;"><i class="fas fa-calendar" style="color:var(--purple)"></i>Evento</button>
+      </div>
+      <div id="lista-todos-comunicados"></div>
+    </div>
+
+    <!-- PUBLICAR (solo admin) -->
+    <div class="section" id="sec-publicar">
+      <div class="section-header">
+        <div class="section-title">Nuevo Comunicado</div>
+        <div class="section-sub">Publica un mensaje para tu equipo</div>
+      </div>
+
+      <div class="form-section">
+        <div class="form-title"><i class="fas fa-tag" style="color:var(--accent)"></i> Tipo</div>
+        <div class="tipo-grid" id="tipo-grid">
+          <button class="tipo-btn selected" onclick="selectTipo('urgente',this)"><i class="fas fa-bolt" style="color:var(--red)"></i>Urgente</button>
+          <button class="tipo-btn" onclick="selectTipo('info',this)"><i class="fas fa-info-circle" style="color:var(--blue)"></i>Información</button>
+          <button class="tipo-btn" onclick="selectTipo('logro',this)"><i class="fas fa-trophy" style="color:var(--green)"></i>Logro</button>
+          <button class="tipo-btn" onclick="selectTipo('evento',this)"><i class="fas fa-calendar" style="color:var(--purple)"></i>Evento</button>
+          <button class="tipo-btn" onclick="selectTipo('general',this)"><i class="fas fa-bullhorn" style="color:var(--accent)"></i>General</button>
+        </div>
+      </div>
+
+      <div class="form-section">
+        <div class="form-title"><i class="fas fa-pen" style="color:var(--blue)"></i> Contenido</div>
+        <div class="form-row">
+          <label>TÍTULO</label>
+          <input type="text" id="pub-titulo" placeholder="Ej: Reunión de ventas mañana a las 8am" />
+        </div>
+        <div class="form-row">
+          <label>MENSAJE</label>
+          <textarea id="pub-cuerpo" placeholder="Escribe el contenido del comunicado..."></textarea>
+        </div>
+      </div>
+
+      <div class="form-section">
+        <div class="form-title"><i class="fas fa-users" style="color:var(--green)"></i> Destinatarios</div>
+        <div class="destinatarios-grid" id="dest-grid">
+          <button class="dest-btn selected" onclick="selectDest('todos',this)"><i class="fas fa-globe"></i>Todo el equipo</button>
+          <button class="dest-btn" onclick="selectDest('ventas',this)"><i class="fas fa-chart-line"></i>Ventas</button>
+          <button class="dest-btn" onclick="selectDest('bodega',this)"><i class="fas fa-warehouse"></i>Bodega</button>
+          <button class="dest-btn" onclick="selectDest('admin-dest',this)"><i class="fas fa-laptop"></i>Administrativos</button>
+        </div>
+      </div>
+
+      <button class="btn-publish" onclick="publicarComunicado()">
+        <i class="fas fa-paper-plane"></i> PUBLICAR COMUNICADO
+      </button>
+    </div>
+
+    <!-- GESTIONAR (solo admin) -->
+    <div class="section" id="sec-gestionar">
+      <div class="section-header">
+        <div class="section-title">Gestionar</div>
+        <div class="section-sub">Administra los comunicados publicados</div>
+      </div>
+      <div id="lista-admin"></div>
+    </div>
+
+    <!-- PERFIL -->
+    <div class="section" id="sec-perfil">
+      <div style="text-align:center;padding:24px 0 16px;">
+        <div class="perfil-avatar" id="perfil-avatar">H</div>
+        <div class="perfil-name" id="perfil-name">Harold</div>
+        <div class="perfil-role" id="perfil-role">Administrador</div>
+      </div>
+
+      <div class="perfil-stat-row">
+        <div class="perfil-stat">
+          <div class="perfil-stat-num" style="color:var(--accent)" id="p-stat1">0</div>
+          <div class="perfil-stat-lbl">Publicados</div>
+        </div>
+        <div class="perfil-stat">
+          <div class="perfil-stat-num" style="color:var(--blue)" id="p-stat2">0</div>
+          <div class="perfil-stat-lbl">Leídos</div>
+        </div>
+        <div class="perfil-stat">
+          <div class="perfil-stat-num" style="color:var(--green)" id="p-stat3">0</div>
+          <div class="perfil-stat-lbl">Sin leer</div>
+        </div>
+      </div>
+
+      <div class="divider">Configuración</div>
+
+      <div class="menu-item">
+        <div class="menu-item-icon" style="background:rgba(245,166,35,0.15);color:var(--accent)"><i class="fas fa-bell"></i></div>
+        <div class="menu-item-text"><div class="menu-item-title">Notificaciones</div><div class="menu-item-sub">Activadas</div></div>
+        <i class="fas fa-chevron-right" style="color:var(--text3)"></i>
+      </div>
+      <div class="menu-item" onclick="compartirApp()">
+        <div class="menu-item-icon" style="background:rgba(30,144,255,0.15);color:var(--blue)"><i class="fas fa-share-alt"></i></div>
+        <div class="menu-item-text"><div class="menu-item-title">Compartir app</div><div class="menu-item-sub">Invita a tus colegas</div></div>
+        <i class="fas fa-chevron-right" style="color:var(--text3)"></i>
+      </div>
+      <div class="menu-item" onclick="logout()">
+        <div class="menu-item-icon" style="background:rgba(239,68,68,0.15);color:var(--red)"><i class="fas fa-sign-out-alt"></i></div>
+        <div class="menu-item-text"><div class="menu-item-title">Cerrar sesión</div><div class="menu-item-sub">Salir de la cuenta</div></div>
+        <i class="fas fa-chevron-right" style="color:var(--text3)"></i>
+      </div>
+
+      <div style="text-align:center;margin-top:32px;font-size:11px;color:var(--text3);line-height:1.8;">
+        ComunicaTeam v1.0<br>
+        Desarrollada por Vibras Positivas HM — Derechos de Autor Reservados
+      </div>
+    </div>
+
+  </div><!-- /app-content -->
+
+  <!-- BOTTOM NAV - admin -->
+  <nav class="bottom-nav" id="bottom-nav-admin">
+    <button class="nav-item active" onclick="showSection('inicio','bottom-nav-admin',this)">
+      <i class="fas fa-home"></i><span>Inicio</span>
+    </button>
+    <button class="nav-item" onclick="showSection('mensajes','bottom-nav-admin',this)">
+      <div class="nav-badge"><i class="fas fa-comments"></i><span class="badge" id="badge-nav">0</span></div>
+      <span>Mensajes</span>
+    </button>
+    <button class="nav-item" onclick="showSection('publicar','bottom-nav-admin',this)">
+      <i class="fas fa-plus-circle"></i><span>Publicar</span>
+    </button>
+    <button class="nav-item" onclick="showSection('gestionar','bottom-nav-admin',this)">
+      <i class="fas fa-cog"></i><span>Gestionar</span>
+    </button>
+    <button class="nav-item" onclick="showSection('perfil','bottom-nav-admin',this)">
+      <i class="fas fa-user"></i><span>Perfil</span>
+    </button>
+  </nav>
+
+  <!-- BOTTOM NAV - empleado -->
+  <nav class="bottom-nav" id="bottom-nav-emp" style="display:none;">
+    <button class="nav-item active" onclick="showSection('inicio','bottom-nav-emp',this)">
+      <i class="fas fa-home"></i><span>Inicio</span>
+    </button>
+    <button class="nav-item" onclick="showSection('mensajes','bottom-nav-emp',this)">
+      <div class="nav-badge"><i class="fas fa-comments"></i><span class="badge" id="badge-nav2">0</span></div>
+      <span>Mensajes</span>
+    </button>
+    <button class="nav-item" onclick="showSection('perfil','bottom-nav-emp',this)">
+      <i class="fas fa-user"></i><span>Perfil</span>
+    </button>
+  </nav>
+
+</div><!-- /app -->
+
+<!-- MODAL -->
+<div class="modal-overlay" id="modal" onclick="closeModal(event)">
+  <div class="modal-box">
+    <button class="modal-close" onclick="closeModal()"><i class="fas fa-times"></i></button>
+    <div class="modal-title" id="modal-title"></div>
+    <div class="modal-body" id="modal-body"></div>
+    <div style="margin-top:16px;font-size:12px;color:var(--text3)" id="modal-meta"></div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div id="toast"></div>
+
+<script>
+// ─── STATE ───
+const USERS = {
+  admin: { pin:'1234', role:'admin', name:'Harold Marín', dept:'Administración' },
+  empleado: { pin:'5678', role:'empleado', name:'Mi Cuenta', dept:'Ventas' }
+};
+
+let currentUser = null;
+let selectedRole = 'admin';
+let selectedTipo = 'urgente';
+let selectedDest = 'todos';
+let tipoFilter = 'todos';
+let deferredInstall = null;
+
+// ─── DATOS DEMO ───
+const demoComunicados = [
+  { id:1, tipo:'urgente', titulo:'⚡ Reunión de ventas HOY a las 3pm', cuerpo:'Todos los vendedores deben presentarse en la sala principal. Se revisarán las metas del mes de mayo. Es obligatoria la asistencia.', autor:'Harold Marín', fecha: new Date(Date.now()-3600000).toISOString(), dest:'todos', leido:false },
+  { id:2, tipo:'logro', titulo:'🏆 Superamos la meta del mes!', cuerpo:'Felicitaciones a todo el equipo de ventas. Este mes logramos superar el 110% de la cuota asignada. Excelente trabajo!', autor:'Harold Marín', fecha: new Date(Date.now()-86400000).toISOString(), dest:'todos', leido:false },
+  { id:3, tipo:'info', titulo:'Cambio de horario zona bodega', cuerpo:'A partir del lunes 18 de mayo, el horario de recepción de mercancía cambia a 7am–1pm. Por favor coordinar con logística.', autor:'Harold Marín', fecha: new Date(Date.now()-172800000).toISOString(), dest:'bodega', leido:true },
+  { id:4, tipo:'evento', titulo:'Capacitación Colombina – Jueves 22', cuerpo:'El equipo de Colombina visitará la sede para capacitación de nuevos productos. Cupos limitados. Confirmar asistencia con la coordinadora.', autor:'Harold Marín', fecha: new Date(Date.now()-259200000).toISOString(), dest:'ventas', leido:true },
+];
+
+function getComunicados() {
+  const saved = localStorage.getItem('ct_comunicados');
+  return saved ? JSON.parse(saved) : demoComunicados;
+}
+
+function saveComunicados(list) {
+  localStorage.setItem('ct_comunicados', JSON.stringify(list));
+}
+
+// ─── TIPOS CONFIG ───
+const tipoConfig = {
+  urgente: { label:'URGENTE', icon:'fa-bolt', class:'badge-urgente', bg:'rgba(239,68,68,0.15)', color:'var(--red)' },
+  info:    { label:'INFORMACIÓN', icon:'fa-info-circle', class:'badge-info', bg:'rgba(30,144,255,0.15)', color:'var(--blue)' },
+  logro:   { label:'LOGRO', icon:'fa-trophy', class:'badge-logro', bg:'rgba(34,197,94,0.15)', color:'var(--green)' },
+  evento:  { label:'EVENTO', icon:'fa-calendar', class:'badge-evento', bg:'rgba(168,85,247,0.15)', color:'var(--purple)' },
+  general: { label:'GENERAL', icon:'fa-bullhorn', class:'badge-general', bg:'rgba(245,166,35,0.15)', color:'var(--accent)' },
+};
+
+function tipoLabel(t) { return tipoConfig[t] || tipoConfig.general; }
+
+// ─── SPLASH ───
+window.addEventListener('load', () => {
+  setTimeout(() => {
+    document.getElementById('splash').classList.add('hide');
+    setTimeout(() => document.getElementById('splash').remove(), 600);
+    showLogin();
+  }, 2000);
+});
+
+// ─── PWA INSTALL ───
+window.addEventListener('beforeinstallprompt', e => {
+  e.preventDefault(); deferredInstall = e;
+  document.getElementById('install-banner').classList.add('visible');
+  document.getElementById('btn-install-now').onclick = async () => {
+    if (!deferredInstall) return;
+    deferredInstall.prompt();
+    const { outcome } = await deferredInstall.userChoice;
+    if (outcome === 'accepted') showToast('✅ App instalada correctamente');
+    deferredInstall = null;
+    document.getElementById('install-banner').classList.remove('visible');
+  };
+});
+window.addEventListener('appinstalled', () => showToast('✅ ComunicaTeam instalada'));
+
+// ─── LOGIN ───
+function showLogin() {
+  document.getElementById('login-screen').style.display = 'flex';
+  document.getElementById('app').style.display = 'none';
+  selectRole('admin');
+}
+
+function selectRole(r) {
+  selectedRole = r;
+  document.getElementById('tab-emp').classList.toggle('active', r==='empleado');
+  document.getElementById('tab-adm').classList.toggle('active', r==='admin');
+  document.getElementById('login-user').value = r==='admin' ? 'admin' : '';
+}
+
+function doLogin() {
+  const u = document.getElementById('login-user').value.trim().toLowerCase();
+  const p = document.getElementById('login-pin').value.trim();
+  const err = document.getElementById('login-error');
+
+  // Admin
+  if (selectedRole === 'admin' && u === 'admin' && p === USERS.admin.pin) {
+    currentUser = { ...USERS.admin, displayName: 'Harold Marín' };
+    launchApp();
+    return;
+  }
+  // Empleado: cualquier nombre + pin 5678
+  if (selectedRole === 'empleado' && u.length >= 2 && p === USERS.empleado.pin) {
+    currentUser = { role:'empleado', displayName: capitalizar(u), dept:'Equipo Distrileco' };
+    launchApp();
+    return;
+  }
+
+  err.style.display = 'block';
+  document.getElementById('login-pin').value = '';
+  setTimeout(() => err.style.display='none', 3000);
+}
+
+function capitalizar(s) { return s.charAt(0).toUpperCase() + s.slice(1); }
+
+function launchApp() {
+  document.getElementById('login-screen').style.display = 'none';
+  document.getElementById('app').style.display = 'flex';
+
+  const isAdmin = currentUser.role === 'admin';
+  document.getElementById('topbar-role').textContent = isAdmin ? 'ADMIN' : 'EMPLEADO';
+  document.getElementById('bottom-nav-admin').style.display = isAdmin ? 'flex' : 'none';
+  document.getElementById('bottom-nav-emp').style.display = isAdmin ? 'none' : 'flex';
+
+  // Perfil
+  document.getElementById('perfil-name').textContent = currentUser.displayName;
+  document.getElementById('perfil-role').textContent = isAdmin ? 'Administrador' : currentUser.dept;
+  document.getElementById('perfil-avatar').textContent = currentUser.displayName[0].toUpperCase();
+  document.getElementById('greeting-name').textContent = currentUser.displayName.split(' ')[0];
+
+  const now = new Date();
+  document.getElementById('inicio-fecha').textContent = now.toLocaleDateString('es-CO', { weekday:'long', day:'numeric', month:'long', year:'numeric', timeZone:'America/Bogota' });
+
+  renderAll();
+  showSection('inicio', isAdmin ? 'bottom-nav-admin' : 'bottom-nav-emp', document.querySelector('#' + (isAdmin?'bottom-nav-admin':'bottom-nav-emp') + ' .nav-item'));
+}
+
+function logout() {
+  currentUser = null;
+  document.getElementById('login-pin').value = '';
+  showLogin();
+}
+
+// ─── RENDER ───
+function renderAll() {
+  const lista = getComunicados();
+  const unread = lista.filter(c => !c.leido).length;
+  const urgentes = lista.filter(c => c.tipo==='urgente' && !c.leido).length;
+
+  document.getElementById('stat-total').textContent = lista.length;
+  document.getElementById('stat-unread').textContent = unread;
+  document.getElementById('stat-urgentes').textContent = urgentes;
+
+  const badgeEl = document.getElementById('badge-nav');
+  const badgeEl2 = document.getElementById('badge-nav2');
+  if (badgeEl) badgeEl.textContent = unread > 9 ? '9+' : unread;
+  if (badgeEl2) badgeEl2.textContent = unread > 9 ? '9+' : unread;
+
+  // Perfil stats
+  document.getElementById('p-stat1').textContent = lista.length;
+  document.getElementById('p-stat2').textContent = lista.filter(c=>c.leido).length;
+  document.getElementById('p-stat3').textContent = unread;
+
+  // Recientes (3)
+  const recientes = lista.slice(0,3);
+  document.getElementById('comunicados-recientes').innerHTML = recientes.length
+    ? recientes.map(c => renderComunicadoCard(c)).join('')
+    : '<div class="empty-state"><i class="fas fa-inbox"></i><p>Sin comunicados aún</p></div>';
+
+  // Todos
+  const filtrados = tipoFilter==='todos' ? lista : lista.filter(c=>c.tipo===tipoFilter);
+  document.getElementById('lista-todos-comunicados').innerHTML = filtrados.length
+    ? filtrados.map(c => renderComunicadoCard(c)).join('')
+    : '<div class="empty-state"><i class="fas fa-filter"></i><p>Sin mensajes de este tipo</p></div>';
+
+  // Admin lista
+  document.getElementById('lista-admin').innerHTML = lista.length
+    ? lista.map(c => renderAdminItem(c)).join('')
+    : '<div class="empty-state"><i class="fas fa-clipboard"></i><p>No hay comunicados publicados</p></div>';
+}
+
+function renderComunicadoCard(c) {
+  const t = tipoLabel(c.tipo);
+  const fecha = timeAgo(c.fecha);
+  const unreadClass = !c.leido ? 'com-unread' : '';
+  return `
+    <div class="comunicado-card ${unreadClass}" onclick="abrirComunicado(${c.id})">
+      <div class="com-header">
+        <div style="flex:1">
+          <div class="com-type-badge ${t.class}">
+            <i class="fas ${t.icon}"></i> ${t.label}
+          </div>
+          <div class="com-title">${c.titulo}</div>
+        </div>
+        ${!c.leido ? '<div style="width:8px;height:8px;border-radius:50%;background:var(--blue);flex-shrink:0;margin-top:4px"></div>':''}
+      </div>
+      <div class="com-body">${c.cuerpo.length>120 ? c.cuerpo.slice(0,120)+'...' : c.cuerpo}</div>
+      <div class="com-footer">
+        <span class="com-meta"><i class="fas fa-user" style="margin-right:4px;opacity:.6"></i>${c.autor} · ${fecha}</span>
+        <div class="com-actions">
+          <div class="btn-icon" onclick="event.stopPropagation();compartirComunicado(${c.id})"><i class="fas fa-share-alt"></i></div>
+        </div>
+      </div>
+    </div>`;
+}
+
+function renderAdminItem(c) {
+  const t = tipoLabel(c.tipo);
+  return `
+    <div class="admin-com-item">
+      <div class="admin-com-icon" style="background:${t.bg};color:${t.color}">
+        <i class="fas ${t.icon}"></i>
+      </div>
+      <div class="admin-com-info">
+        <div class="admin-com-title">${c.titulo}</div>
+        <div class="admin-com-meta">${t.label} · ${timeAgo(c.fecha)} · ${c.leido?'Leído':'Sin leer'}</div>
+      </div>
+      <div class="admin-com-actions">
+        <div class="btn-del" onclick="eliminarComunicado(${c.id})"><i class="fas fa-trash"></i></div>
+      </div>
+    </div>`;
+}
+
+// ─── ACCIONES ───
+function abrirComunicado(id) {
+  const lista = getComunicados();
+  const c = lista.find(x=>x.id===id);
+  if (!c) return;
+  // Marcar leído
+  c.leido = true;
+  saveComunicados(lista);
+  renderAll();
+
+  const t = tipoLabel(c.tipo);
+  document.getElementById('modal-title').innerHTML = `<span class="com-type-badge ${t.class}" style="margin-bottom:10px;display:inline-flex"><i class="fas ${t.icon}"></i>&nbsp;${t.label}</span><br>${c.titulo}`;
+  document.getElementById('modal-body').textContent = c.cuerpo;
+  document.getElementById('modal-meta').innerHTML = `<i class="fas fa-user"></i> ${c.autor} &nbsp;·&nbsp; <i class="fas fa-users"></i> ${destLabel(c.dest)} &nbsp;·&nbsp; ${timeAgo(c.fecha)}`;
+  document.getElementById('modal').classList.add('open');
+}
+
+function closeModal(e) {
+  if (!e || e.target === document.getElementById('modal')) {
+    document.getElementById('modal').classList.remove('open');
+  }
+}
+
+function publicarComunicado() {
+  const titulo = document.getElementById('pub-titulo').value.trim();
+  const cuerpo = document.getElementById('pub-cuerpo').value.trim();
+  if (!titulo || !cuerpo) { showToast('⚠️ Completa el título y el mensaje'); return; }
+
+  const lista = getComunicados();
+  const nuevo = {
+    id: Date.now(),
+    tipo: selectedTipo,
+    titulo, cuerpo,
+    autor: currentUser.displayName,
+    fecha: new Date().toISOString(),
+    dest: selectedDest,
+    leido: false
+  };
+  lista.unshift(nuevo);
+  saveComunicados(lista);
+
+  document.getElementById('pub-titulo').value = '';
+  document.getElementById('pub-cuerpo').value = '';
+  renderAll();
+  showToast('✅ Comunicado publicado exitosamente');
+
+  // Ir a inicio
+  const nav = document.getElementById('bottom-nav-admin');
+  showSection('inicio', 'bottom-nav-admin', nav.querySelector('.nav-item'));
+}
+
+function eliminarComunicado(id) {
+  if (!confirm('¿Eliminar este comunicado?')) return;
+  let lista = getComunicados().filter(c=>c.id!==id);
+  saveComunicados(lista);
+  renderAll();
+  showToast('🗑 Comunicado eliminado');
+}
+
+function compartirComunicado(id) {
+  const c = getComunicados().find(x=>x.id===id);
+  if (!c) return;
+  const texto = `*${c.titulo}*\n\n${c.cuerpo}\n\n_ComunicaTeam – Distrileco_`;
+  window.open(`https://wa.me/?text=${encodeURIComponent(texto)}`,'_blank');
+}
+
+function compartirApp() {
+  const texto = '📡 *ComunicaTeam – Distrileco*\nComunicación interna del equipo. Descarga la app aquí: https://distrileco.com/comunicateam';
+  window.open(`https://wa.me/?text=${encodeURIComponent(texto)}`,'_blank');
+}
+
+// ─── UI HELPERS ───
+function showSection(name, navId, btn) {
+  document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));
+  const el = document.getElementById('sec-'+name);
+  if (el) el.classList.add('active');
+  document.querySelectorAll(`#${navId} .nav-item`).forEach(b=>b.classList.remove('active'));
+  if (btn) btn.classList.add('active');
+}
+
+function filtrarTipo(tipo, btn) {
+  tipoFilter = tipo;
+  document.querySelectorAll('#filtros-tipo .tipo-btn').forEach(b=>b.classList.remove('selected'));
+  if (btn) btn.classList.add('selected');
+  renderAll();
+}
+
+function selectTipo(tipo, btn) {
+  selectedTipo = tipo;
+  document.querySelectorAll('#tipo-grid .tipo-btn').forEach(b=>b.classList.remove('selected'));
+  if (btn) btn.classList.add('selected');
+}
+
+function selectDest(dest, btn) {
+  selectedDest = dest;
+  document.querySelectorAll('#dest-grid .dest-btn').forEach(b=>b.classList.remove('selected'));
+  if (btn) btn.classList.add('selected');
+}
+
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg; t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'), 3000);
+}
+
+function timeAgo(iso) {
+  const diff = Date.now() - new Date(iso).getTime();
+  const m = Math.floor(diff/60000);
+  if (m < 1) return 'Ahora';
+  if (m < 60) return `hace ${m}m`;
+  const h = Math.floor(m/60);
+  if (h < 24) return `hace ${h}h`;
+  return `hace ${Math.floor(h/24)}d`;
+}
+
+function destLabel(d) {
+  const m = { todos:'Todo el equipo', ventas:'Ventas', bodega:'Bodega', 'admin-dest':'Administrativos' };
+  return m[d] || d;
+}
+
+// ─── SW ───
+if ('serviceWorker' in navigator) {
+  navigator.serviceWorker.register('sw.js').catch(()=>{});
+}
+</script>
+</body>
+</html>

@@ -1124,7 +1124,10 @@ function destLabel(d) {
 
 // ─── SW ───
 if ('serviceWorker' in navigator) {
-  navigator.serviceWorker.register('sw.js').catch(()=>{});
+  const swPath = location.pathname.replace(/\/[^/]*$/, '/') + 'sw.js';
+  navigator.serviceWorker.register(swPath, { scope: location.pathname.replace(/\/[^/]*$/, '/') })
+    .then(reg => console.log('SW registrado:', reg.scope))
+    .catch(err => console.warn('SW error:', err));
 }
 </script>
 </body>
